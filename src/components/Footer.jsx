@@ -33,7 +33,7 @@ export default function Footer() {
 
         <div className="footer-links">
           <a
-            href="https://url-shortener-api-h1dj.onrender.com/health"
+            href="https://shortly-api-dun.vercel.app/health"
             target="_blank"
             rel="noopener noreferrer"
             className="footer-link"
@@ -43,7 +43,7 @@ export default function Footer() {
             Health Check
           </a>
           <a
-            href="https://url-shortener-api-h1dj.onrender.com/api-docs"
+            href="https://shortly-api-dun.vercel.app/api-docs"
             target="_blank"
             rel="noopener noreferrer"
             className="footer-link"

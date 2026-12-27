@@ -68,7 +68,7 @@ export default function Navbar() {
           {apiOnline !== null && (
             <div
               className={`badge ${apiOnline ? 'badge-emerald' : 'badge-amber'}`}
-              title={apiOnline ? 'Live Backend Connected' : 'Connecting to Backend / Render Cold Start'}
+              title={apiOnline ? 'Live Backend Connected' : 'Connecting to Backend'}
               style={{ display: 'inline-flex', fontSize: '0.75rem', padding: '0.2rem 0.55rem' }}
             >
               <Activity size={12} className={apiOnline ? '' : 'spin'} />
@@ -95,7 +95,7 @@ export default function Navbar() {
           )}
 
           <a
-            href="https://url-shortener-api-h1dj.onrender.com/api-docs"
+            href="https://shortly-api-dun.vercel.app/api-docs"
             target="_blank"
             rel="noopener noreferrer"
             className="nav-link"
