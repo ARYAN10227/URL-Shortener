@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const RAW_API_URL = import.meta.env.VITE_API_URL || 'https://url-shortener-api-h1dj.onrender.com';
+const RAW_API_URL = import.meta.env.VITE_API_URL || 'https://shortly-api-dun.vercel.app';
 export const API_BASE_URL = RAW_API_URL.replace(/\/+$/, '');
 
 const apiClient = axios.create({
@@ -8,7 +8,7 @@ const apiClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 60000, // 60s timeout for Render free tier cold starts
+  timeout: 30000,
 });
 
 export const TOKEN_KEY = 'url_shortener_token';
@@ -68,10 +68,10 @@ export function getErrorMessage(err) {
     return err.response.data.message;
   }
   if (err.code === 'ECONNABORTED') {
-    return 'The request timed out. The server might be waking up (Render free tier). Please try again in a few seconds.';
+    return 'The request timed out. Please try again in a few seconds.';
   }
   if (!err.response && err.request) {
-    return 'Unable to reach the server. The backend might be waking up (Render free tier) or check your connection.';
+    return 'Unable to reach the server. Please check your connection and try again.';
   }
   return err.message || 'An unexpected error occurred.';
 }

@@ -8,7 +8,7 @@ A full-stack URL shortener with JWT accounts, a link-management dashboard and pe
 This repo is the **React frontend**; the REST API lives in [`url-shortener-api`](https://github.com/ARYAN10227/url-shortener-api).
 
 [![Live app](https://img.shields.io/badge/▶_Live_app-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://url-shortener-frontend-t-aryan.vercel.app)
-[![API docs](https://img.shields.io/badge/API_docs-Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)](https://url-shortener-api-h1dj.onrender.com/api-docs)
+[![API docs](https://img.shields.io/badge/API_docs-Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)](https://shortly-api-dun.vercel.app/api-docs)
 [![Backend repo](https://img.shields.io/badge/Backend-Node.js_API-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://github.com/ARYAN10227/url-shortener-api)
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
@@ -24,9 +24,6 @@ Or log in manually with `demo@urlshortener.dev` / `demo1234`
 <img src="docs/screenshots/walkthrough.gif" alt="Walkthrough: demo login, creating a short link, viewing analytics" width="100%"/>
 
 </div>
-
-> ⏳ The backend runs on Render's free tier. A keep-alive job pings it every 14 minutes, so it's
-> normally awake; if it isn't, the app shows a "waking up" notice and the first request can take up to a minute.
 
 ---
 
@@ -65,17 +62,17 @@ Or log in manually with `demo@urlshortener.dev` / `demo1234`
 ```mermaid
 flowchart LR
     user["👤 Visitor"] -->|"uses"| web["⚛️ Shortly frontend<br/>React + Vite · Vercel"]
-    web -->|"HTTPS · JSON · JWT"| api["🟢 REST API<br/>Node.js + Express · Render"]
+    web -->|"HTTPS · JSON · JWT"| api["🟢 REST API<br/>Node.js + Express · Vercel"]
     clicker["🔗 Anyone opening a short link"] -->|"GET /:code"| api
     api -->|"302 redirect + click recorded"| clicker
     api --> db[("🍃 MongoDB Atlas<br/>users · urls · clicks")]
-    cron["⏰ GitHub Actions keep-alive<br/>every 14 min"] -.->|"GET /health/db"| api
+    cron["⏰ GitHub Actions health check<br/>once a day"] -.->|"GET /health/db"| api
 ```
 
 | Part | Repo | Hosting |
 |---|---|---|
 | **Frontend** (this repo) | `url-shortener-frontend` | Vercel |
-| **REST API** | [`url-shortener-api`](https://github.com/ARYAN10227/url-shortener-api) | Render (free tier) + MongoDB Atlas |
+| **REST API** | [`url-shortener-api`](https://github.com/ARYAN10227/url-shortener-api) | Vercel + MongoDB Atlas |
 | **Click analytics pipeline** (Kafka → ClickHouse) | [`clickstream-pipeline`](https://github.com/ARYAN10227/clickstream-pipeline) | Docker / Codespaces |
 | First version (Express + Redis cache) | [`url-shortener-old`](https://github.com/ARYAN10227/url-shortener-old) | — |
 
@@ -114,7 +111,7 @@ npm run dev                # → http://localhost:5173
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `VITE_API_URL` | `https://url-shortener-api-h1dj.onrender.com` | Base URL of the REST API |
+| `VITE_API_URL` | `https://shortly-api-dun.vercel.app` | Base URL of the REST API |
 
 ## 📁 Project structure
 

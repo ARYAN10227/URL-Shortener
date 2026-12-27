@@ -3,8 +3,8 @@ import { Loader2 } from 'lucide-react';
 import apiService from '../services/api';
 
 /**
- * The API runs on a free host that sleeps when idle. On page load we ping /health;
- * if it hasn't answered within 3 s, show a small banner until it wakes up.
+ * On page load we ping /health. If the API hasn't answered within 3 s (a slow connection or a
+ * cold start), show a small banner until it does.
  */
 export default function ServerWakeNotice() {
   const [status, setStatus] = useState('checking'); // checking | waking | ready | down
@@ -45,7 +45,7 @@ export default function ServerWakeNotice() {
       {waking && <Loader2 size={16} className="spin" />}
       <span>
         {waking
-          ? 'Waking up the free backend server — the first load can take up to a minute. Thanks for your patience!'
+          ? 'Connecting to the server. This is taking a little longer than usual.'
           : 'The backend server is not responding right now. Please refresh in a minute.'}
       </span>
     </div>
