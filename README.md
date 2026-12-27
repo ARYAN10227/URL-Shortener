@@ -77,7 +77,7 @@ flowchart LR
 | **Frontend** (this repo) | `url-shortener-frontend` | Vercel |
 | **REST API** | [`url-shortener-api`](https://github.com/ARYAN10227/url-shortener-api) | Render (free tier) + MongoDB Atlas |
 | **Click analytics pipeline** (Kafka → ClickHouse) | [`clickstream-pipeline`](https://github.com/ARYAN10227/clickstream-pipeline) | Docker / Codespaces |
-| First version (Express + Redis cache) | [`url-shortener`](https://github.com/ARYAN10227/url-shortener) | — |
+| First version (Express + Redis cache) | [`url-shortener-old`](https://github.com/ARYAN10227/url-shortener-old) | — |
 
 ## 🧠 How it works
 
